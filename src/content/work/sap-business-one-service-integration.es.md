@@ -56,13 +56,11 @@ solution:
         nunca llegó, y un monitor envía un correo al equipo cuando algo falla.
 results:
   intro: >
-    La integración funciona en el ambiente de producción de SAP de RentAdvisor
-    desde el 15 de diciembre de 2026. La mesa de servicio y los técnicos
-    trabajan cada uno en su propio sistema, y ninguno tiene que copiar los
-    datos de los casos al otro.
+    Medido del 15 al 30 de diciembre de 2026, las primeras dos semanas en producción.
 stats:
-  - { value: "4", label: "Tipos de caso sincronizados en ambos sentidos" }
-  - { value: "281", label: "Escenarios de prueba exitosos antes del lanzamiento" }
+  - { value: "235", label: "Casos sincronizados con SAP Business One, más 206 tareas, unos 108 casos por semana" }
+  - { value: "99.2%", label: "Casos entregados, 235 de 237" }
+  - { value: "<2 min", label: "Para que un caso llegue a SAP" }
 gallery:
   - src: /work/sap-business-one-service-integration/architecture.svg
     caption: "La mesa de servicio y SAP Business One se sincronizan mediante n8n, y Supabase guarda la bitácora y el monitoreo."

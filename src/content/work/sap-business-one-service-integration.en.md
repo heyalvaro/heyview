@@ -54,13 +54,11 @@ solution:
         emails the team when something fails.
 results:
   intro: >
-    The integration has been running in RentAdvisor's production SAP
-    environment since December 15, 2026. The service desk and the technicians
-    each work in their own system, and neither has to copy case data into the
-    other.
+    Measured from December 15 to December 30, 2026, the first two weeks live.
 stats:
-  - { value: "4", label: "Case types synced in both directions" }
-  - { value: "281", label: "Successful pre-launch test scenarios" }
+  - { value: "235", label: "Cases synchronized with SAP Business One, plus 206 tasks, about 108 cases per week" }
+  - { value: "99.2%", label: "Cases delivered, 235 of 237" }
+  - { value: "<2 min", label: "For a case to reach SAP" }
 gallery:
   - src: /work/sap-business-one-service-integration/architecture.svg
     caption: "Service desk and SAP Business One sync through n8n, with Supabase holding the log and monitoring."

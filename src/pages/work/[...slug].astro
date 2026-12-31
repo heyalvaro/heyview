@@ -208,10 +208,10 @@ const schema = {
 
               <div class="md:col-span-6 md:col-start-7 mt-12 md:mt-0 grid grid-cols-2 gap-x-10 gap-y-14">
                 {stats.map((stat: { value: string; label: string }) => {
-                  const numMatch = stat.value.match(/\d+(?:\.\d+)?/);
-                  const numValue = numMatch ? parseFloat(numMatch[0]) : 0;
-                  const suffix = stat.value.replace(numMatch ? numMatch[0] : '', '');
-                  const isDecimal = numValue !== Math.floor(numValue);
+                  const simple = stat.value.match(/^(\d+(?:\.\d+)?)(.*)$/);
+                  const numValue = simple ? parseFloat(simple[1]) : 0;
+                  const suffix = simple ? simple[2] : '';
+                  const isDecimal = Boolean(simple && simple[1].includes('.'));
 
                   return (
                     <div
@@ -219,10 +219,10 @@ const schema = {
                       style="border-left: 0.5px solid rgba(168,124,82,0.55);"
                     >
                       <span
-                        class="font-serif text-[52px] md:text-[64px] block text-accent leading-none mb-3 select-none"
-                        data-count={Math.floor(numValue)}
-                        data-suffix={suffix}
-                        data-decimal={isDecimal ? '1' : '0'}
+                        class={`font-serif ${stat.value === '<2 min' ? 'text-[42px] whitespace-nowrap' : 'text-[52px]'} md:text-[64px] block text-accent leading-none mb-3 select-none`}
+                        data-count={simple ? String(numValue) : undefined}
+                        data-suffix={simple ? suffix : undefined}
+                        data-decimal={simple ? (isDecimal ? '1' : '0') : undefined}
                         style="cursor: default;"
                       >
                         {stat.value}
@@ -324,7 +324,7 @@ const schema = {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const el = entry.target;
-        const target = parseInt(el.dataset.count ?? '0', 10);
+        const target = parseFloat(el.dataset.count ?? '0');
         const suffix = el.dataset.suffix ?? '';
         const isDecimal = el.dataset.decimal === '1';
         const duration = 1200;
