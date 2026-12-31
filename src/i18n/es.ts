@@ -100,7 +100,7 @@ const es = {
       {
         name: 'Alvaro Hernandez',
         role: 'Arquitecto de IA y Sistemas',
-        bio: '22 años en software empresarial e IA, diseñando sistemas para salud, finanzas y manufactura.',
+        bio: '22 años en software empresarial e IA, diseñando sistemas para salud, finanzas y manufactura, incluyendo Johnson & Johnson y Flight Centre Travel Group.',
       },
       {
         name: 'Sinaí Alfaro',

@@ -34,8 +34,8 @@ testimonial:
   quote: "Honestly, I think we have the best jewelry website in Costa Rica, by far. It came out incredibly well."
   author: Sebastián Soto
   role: CoolBrand CR
-featured: false
-order: 3
+featured: true
+order: 1
 ---
 
 ## The challenge

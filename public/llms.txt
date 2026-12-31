@@ -9,7 +9,7 @@
 HeyView Studio was founded in Costa Rica by Alvaro Hernandez (AI & Systems
 Architect) and Sinaí Alfaro (Design & Product Lead). The team pairs two decades
 of enterprise software and AI experience — across healthcare, finance, and
-manufacturing, with human-centered product design.
+manufacturing (including Johnson & Johnson and Flight Centre Travel Group), with human-centered product design.
 
 The site is bilingual: English at the root and Spanish under `/es/`.
 

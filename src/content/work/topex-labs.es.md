@@ -11,8 +11,8 @@ period: Abr-Jun 2025
 team: Consultor de Estrategia de AI
 tools: SAP Business One, Bitrix CRM, Wolkvox
 year: 2025
-order: 1
-featured: true
+order: 2
+featured: false
 context:
   body: >
     TOPEX Labs es un laboratorio óptico con sede en Costa Rica que fabrica

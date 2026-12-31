@@ -34,8 +34,8 @@ testimonial:
   quote: "Honestamente, creo que tenemos el mejor sitio de joyería en Costa Rica, por mucho. Quedó increíblemente bien."
   author: Sebastián Soto
   role: CoolBrand CR
-featured: false
-order: 3
+featured: true
+order: 1
 ---
 
 ## El reto

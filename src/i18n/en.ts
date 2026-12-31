@@ -97,7 +97,7 @@ export default {
       {
         name: 'Alvaro Hernandez',
         role: 'AI & Systems Architect',
-        bio: '22 years in enterprise software and AI, architecting systems for healthcare, finance, and manufacturing.',
+        bio: '22 years in enterprise software and AI, architecting systems for healthcare, finance, and manufacturing, including Johnson & Johnson and Flight Centre Travel Group.',
       },
       {
         name: 'Sinaí Alfaro',
