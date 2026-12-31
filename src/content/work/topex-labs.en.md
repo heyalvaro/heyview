@@ -11,7 +11,7 @@ period: Apr-Jun 2025
 team: AI Strategy Consultant
 tools: SAP Business One, Bitrix CRM, Wolkvox
 year: 2025
-order: 3
+order: 2
 featured: false
 context:
   body: >

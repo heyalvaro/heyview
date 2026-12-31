@@ -11,7 +11,7 @@ period: May-Nov 2025
 team: Product Manager, Diseñador UX, Desarrollador Power Platform, Consultor de Operaciones
 tools: Figma, Power Platform, Excel, JavaScript
 year: 2025
-order: 2
+order: 4
 featured: false
 gallery:
   - { src: "/work/capacity-planning/capacity-model-wireframes.png", caption: "Los wireframes, anotados: cada región defendida por escrito antes de construir." }
@@ -27,10 +27,10 @@ stats:
 
 <!--
   Este caso de estudio se renderiza mediante el componente a medida
-  src/components/work/JnjStory.es.astro (mapeado por slug en
+  src/components/work/CapacityPlanningStory.es.astro (mapeado por slug en
   es/work/[...slug].astro), no este cuerpo Markdown. El frontmatter arriba
   sigue impulsando la tarjeta, el hero, las estadísticas, los metadatos y la
-  galería. Mantén las ediciones de la narrativa en JnjStory.es.astro.
+  galería. Mantén las ediciones de la narrativa en CapacityPlanningStory.es.astro.
 -->
 
 La historia completa de diseño → construcción → ejecución se renderiza en la página misma.

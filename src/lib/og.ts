@@ -17,8 +17,8 @@ export interface OgPage {
 
 export async function buildOgPages(): Promise<Record<string, OgPage>> {
   const pages: Record<string, OgPage> = {
-    'index': { title: 'Design & AI systems for complex operations', description: en.common.tagline },
-    'es/index': { title: 'Sistemas de diseño e IA para operaciones complejas', description: es.common.tagline },
+    'index': { title: 'Automation and AI for businesses', description: en.common.description },
+    'es/index': { title: 'Automatización e IA para empresas en Costa Rica', description: es.common.description },
     'services': { title: en.servicesPage.hero.h1, description: en.servicesPage.hero.eyebrow },
     'es/services': { title: es.servicesPage.hero.h1, description: es.servicesPage.hero.eyebrow },
     'health': { title: en.healthPage.hero.h1, description: en.healthPage.hero.eyebrow },

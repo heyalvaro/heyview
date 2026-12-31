@@ -20,7 +20,15 @@ const translatedPaths = new Set(['/', '/services', '/work', '/health', '/blog'])
 
 /** Case study detail pages share a slug across locales (see workSlug in
  *  content.config.ts), so any /work/<slug> is assumed translated. */
-const translatedPrefixes = ['/work/', '/blog/'];
+const translatedPrefixes = ['/work/'];
+
+/** Blog posts that currently exist in both English and Spanish. A slug
+ *  missing here (for example the English-only timelines post) must not
+ *  send the language switcher to a 404. */
+const bilingualBlogSlugs = new Set([
+  'do-you-have-to-replace-your-software-to-automate',
+  'what-a-finance-process-diagnostic-finds',
+]);
 
 function isTranslatedPath(bare: string): boolean {
   // Astro serves these with a trailing slash ('/health/'), but the set above
@@ -30,7 +38,10 @@ function isTranslatedPath(bare: string): boolean {
   // only by matching translatedPrefixes.)
   const normalized = bare.length > 1 ? bare.replace(/\/$/, '') : bare;
   if (translatedPaths.has(normalized)) return true;
-  return translatedPrefixes.some((prefix) => bare.startsWith(prefix));
+  if (normalized.startsWith('/blog/')) {
+    return bilingualBlogSlugs.has(normalized.slice('/blog/'.length));
+  }
+  return translatedPrefixes.some((prefix) => bare.startsWith(prefix) || normalized.startsWith(prefix));
 }
 
 function stripLocalePrefix(pathname: string): string {
@@ -42,18 +53,30 @@ function stripLocalePrefix(pathname: string): string {
  *  and the sitemap — both must agree on the same alternates. */
 export function getAlternateUrls(pathname: string, site: URL) {
   const bare = stripLocalePrefix(pathname);
+  const normalized = bare.length > 1 ? bare.replace(/\/$/, '') : bare;
+  const esPath = isTranslatedPath(bare)
+    ? getRelativeLocaleUrl('es', bare)
+    : normalized.startsWith('/blog/')
+      ? getRelativeLocaleUrl('es', '/blog')
+      : getRelativeLocaleUrl('es', '/');
   return {
     en: new URL(bare, site),
-    es: new URL(getRelativeLocaleUrl('es', bare), site),
+    es: new URL(esPath, site),
     xDefault: new URL(bare, site),
   };
 }
 
 /** Where the navbar language toggle should point. Falls back to that
- *  locale's homepage when the current page has no translation yet. */
+ *  locale's homepage when the current page has no translation yet.
+ *  Untranslated blog posts fall back to the blog index in the target
+ *  language, so the switcher never lands on a missing article URL. */
 export function getSwitcherUrl(pathname: string, targetLocale: Locale): string {
   const bare = stripLocalePrefix(pathname);
   if (!isTranslatedPath(bare)) {
+    const normalized = bare.length > 1 ? bare.replace(/\/$/, '') : bare;
+    if (normalized.startsWith('/blog/')) {
+      return targetLocale === 'es' ? getRelativeLocaleUrl('es', '/blog') : '/blog';
+    }
     return targetLocale === 'es' ? getRelativeLocaleUrl('es', '/') : '/';
   }
   return targetLocale === 'es' ? getRelativeLocaleUrl('es', bare) : bare;

@@ -4,9 +4,9 @@ export default {
   common: {
     bookACall: 'Book a call',
     bookDiscoveryCall: 'Book a discovery call',
-    defaultTitle: 'HeyView: Design & AI systems for complex operations',
+    defaultTitle: 'HeyView: Automation and AI for businesses',
     description:
-      'We design the systems and experiences that make your business sharper, faster, and easier to scale. Automation, design, and AI for businesses that run on complex operations.',
+      'We are a Costa Rican studio that automates finance and operations processes using the systems you already have, such as Microsoft 365. Start with a diagnostic of your processes.',
     tagline: 'Clarity for complex systems.',
     whatYouGet: 'What you get',
   },
@@ -30,10 +30,11 @@ export default {
   },
   hero: {
     eyebrow: 'AI · Automation · Design',
-    headline: ['Design & AI systems', 'for businesses that run', 'on complex operations.'],
+    headline: ['Automation and AI', 'for businesses'],
     subhead:
-      'We design the systems and experiences that make your business sharper, faster, and easier to scale.',
+      'We are a Costa Rican studio that automates finance and operations processes using the systems you already have, such as Microsoft 365. Start with a diagnostic of your processes.',
     cta: 'See our work →',
+    bookCta: 'Book a conversation',
     pillars: ['Systems that work', 'Human design', 'Clarity that transforms'],
   },
   whatWeDo: {
@@ -96,7 +97,7 @@ export default {
       {
         name: 'Alvaro Hernandez',
         role: 'AI & Systems Architect',
-        bio: '22 years in enterprise software and AI, architecting systems for healthcare, finance, and manufacturing, including Johnson & Johnson.',
+        bio: '22 years in enterprise software and AI, architecting systems for healthcare, finance, and manufacturing, including Johnson & Johnson and Flight Centre Travel Group.',
       },
       {
         name: 'Sinaí Alfaro',
@@ -176,7 +177,7 @@ export default {
   servicesPage: {
     title: 'Services: HeyView',
     description:
-      'HeyView builds AI automation, operations dashboards, and system integrations for specialty practices and operations teams. Fixed scope, senior hands, four-week delivery.',
+      'Automation and AI for finance and operations teams. HeyView builds process automation, dashboards, and integrations on the systems you already use.',
     hero: {
       eyebrow: 'Services',
       h1: 'Systems that work on a Tuesday morning.',
@@ -264,7 +265,6 @@ export default {
           'Your business runs on real operations: appointments, documents, approvals, inventory, billing.',
           "You're drowning in non-revenue software.",
           "Something grew quickly and the processes didn't keep up.",
-          'You can make this decision without a committee.',
         ],
       },
       no: {
@@ -272,7 +272,7 @@ export default {
         items: [
           "You're looking for the cheapest option.",
           'You want a pile of presentations instead of a working system.',
-          'Your procurement process is longer than our delivery.',
+          'You need a solution that replaces every system you already use.',
         ],
       },
     },
@@ -287,7 +287,10 @@ export default {
           href: '/health',
           localized: true,
         },
-        { label: 'More industries', body: 'Coming soon.' },
+        {
+          label: 'Finance Process Diagnostic',
+          body: 'We review how your finance team works and deliver a written plan of the processes worth automating first.',
+        },
       ],
     },
     ctaSection: {

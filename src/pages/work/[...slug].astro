@@ -4,7 +4,7 @@ import type { GetStaticPaths } from 'astro';
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
-import JnjStory from '../../components/work/JnjStory.astro';
+import CapacityPlanningStory from '../../components/work/CapacityPlanningStory.astro';
 import CoolBrandStory from '../../components/work/CoolBrandStory.astro';
 import CaseStudyStory from '../../components/work/CaseStudyStory.astro';
 import Gallery from '../../components/Gallery.astro';
@@ -13,7 +13,7 @@ import { workSlug } from '../../content.config';
 import { useTranslations } from '../../i18n/utils';
 
 const customStories: Record<string, any> = {
-  'capacity-planning-system': JnjStory,
+  'capacity-planning-system': CapacityPlanningStory,
   'coolbrand': CoolBrandStory,
 };
 

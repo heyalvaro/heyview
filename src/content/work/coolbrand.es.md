@@ -1,9 +1,9 @@
 ---
 lang: es
 title: "CoolBrand CR: Rediseño de tienda"
-tag: "RETAIL DE LUJO   DISEÑO WEB"
+tag: "RETAIL DE LUJO   DISEÑO WEB   MARCA"
 summary: Rediseño en Shopify alineado a marca para la boutique de consignación de relojes y joyería de lujo más importante de Costa Rica. Estética editorial oscura, ruta de conversión enfocada en WhatsApp, de 0 a más de 100 consultas.
-cover: /work/coolbrand/coolbrand-cover.png
+cover: /work/coolbrand/coolbrand-cover.webp
 client: CoolBrand CR
 industry: Retail de Lujo · Relojes · Joyería · Accesorios
 services: Diseño E-commerce, Estrategia UX, Arquitectura de Conversión
@@ -19,15 +19,15 @@ stats:
   - value: "1 clic"
     label: De navegar a conversación en WhatsApp
 gallery:
-  - src: /work/coolbrand/coolbrand-collection.png
+  - src: /work/coolbrand/coolbrand-collection.webp
     caption: "Novedades: página de colección con sistema de filtros"
-  - src: /work/coolbrand/coolbrand-product.png
+  - src: /work/coolbrand/coolbrand-product.webp
     caption: "Página de detalle de producto: CTA de WhatsApp como acción principal"
-  - src: /work/coolbrand/coolbrand-before.png
+  - src: /work/coolbrand/coolbrand-before.webp
     caption: "Antes: diseño genérico, cero consultas"
-  - src: /work/coolbrand/coolbrand-sketch-1.png
+  - src: /work/coolbrand/coolbrand-sketch-1.webp
     caption: Boceto UX temprano
-  - src: /work/coolbrand/coolbrand-sketch-2.png
+  - src: /work/coolbrand/coolbrand-sketch-2.webp
     caption: Exploración de layout
 tools: Shopify
 testimonial:

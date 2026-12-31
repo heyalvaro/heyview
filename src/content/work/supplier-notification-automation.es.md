@@ -11,7 +11,7 @@ period: Ago-Sep 2025 (en curso)
 team: Arquitecto de Automatización
 tools: Power Automate, SharePoint, Outlook
 year: 2025
-order: 4
+order: 3
 featured: false
 context:
   body: >

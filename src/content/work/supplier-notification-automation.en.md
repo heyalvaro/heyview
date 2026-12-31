@@ -11,7 +11,7 @@ period: Aug-Sep 2025 (ongoing)
 team: Automation Architect
 tools: Power Automate, SharePoint, Outlook
 year: 2025
-order: 4
+order: 3
 featured: false
 context:
   body: >
