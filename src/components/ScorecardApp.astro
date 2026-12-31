@@ -1,0 +1,1074 @@
+---
+import { AREA_LABELS, QUESTIONS } from '../../shared/scorecard.mjs';
+
+interface Props {
+  locale: 'en' | 'es';
+}
+const { locale } = Astro.props;
+const es = locale === 'es';
+
+const copy = es
+  ? {
+      eyebrow: 'Evaluación',
+      title: 'Automation Readiness Scorecard',
+      intro: 'Una evaluación corta de cómo trabaja tu equipo de finanzas. Al terminar verás un puntaje, las áreas con más trabajo manual y un análisis por escrito.',
+      time: 'Unos 4 minutos',
+      questionsMeta: '15 preguntas',
+      getsTitle: 'Qué vas a recibir',
+      gets: [
+        'Un puntaje general y un puntaje por cada área de trabajo manual.',
+        'Las tres oportunidades más claras para empezar.',
+        'Un análisis por escrito con el siguiente paso recomendado.',
+      ],
+      preview: 'Vista previa del resultado',
+      previewBand: 'Diagnóstico recomendado',
+      previewNote: 'Así se ve el resultado: puntaje, áreas y el siguiente paso.',
+      start: 'Empezar la evaluación',
+      next: 'Continuar',
+      back: 'Atrás',
+      multiHint: 'Elige todas las que apliquen.',
+      contactTitle: '¿A dónde enviamos el análisis?',
+      contactHint: 'El puntaje aparece en pantalla. El análisis completo queda en esta página y, cuando el correo está activo, también llega a tu bandeja.',
+      name: 'Nombre',
+      email: 'Correo de trabajo',
+      company: 'Empresa',
+      consent: 'Acepto que HeyView use estas respuestas para enviarme el análisis y contactarme sobre el Diagnóstico de procesos financieros.',
+      privacy: 'Política de privacidad',
+      submit: 'Ver mi resultado',
+      analyzing: 'Estamos revisando tus respuestas',
+      analyzingHint: 'Calculando el puntaje por área y preparando el análisis.',
+      resultTitle: 'Tu resultado',
+      overall: 'Puntaje general',
+      areas: 'Puntaje por área',
+      opportunities: 'Tres oportunidades para empezar',
+      analysis: 'Análisis por escrito',
+      answers: 'Ver lo que respondiste',
+      emailed: 'También enviamos el análisis a tu correo.',
+      notEmailed: 'El análisis por escrito está en esta página. El envío por correo se activa cuando el estudio configura el servicio de email.',
+      book: 'Agenda una conversación',
+      diagnosticTitle: 'Diagnóstico de procesos financieros',
+      diagnostic: 'Revisamos cómo trabaja tu equipo y te entregamos un plan por escrito con los procesos que conviene automatizar primero.',
+      required: 'Completa esta pregunta para continuar.',
+      contactRequired: 'Completa tus datos y acepta el uso de las respuestas para ver el resultado.',
+      error: 'No pudimos guardar el resultado. Inténtalo de nuevo.',
+      keys: 'Teclas 1 a 6 para elegir, Enter para continuar, flecha izquierda para volver.',
+      questionWord: 'Pregunta',
+      contactStep: 'Datos de contacto',
+    }
+  : {
+      eyebrow: 'Assessment',
+      title: 'Automation Readiness Scorecard',
+      intro: 'A short assessment of how your finance team works. At the end you will see a score, the areas with the most manual work, and a written analysis.',
+      time: 'About 4 minutes',
+      questionsMeta: '15 questions',
+      getsTitle: 'What you will get',
+      gets: [
+        'An overall score and a score for each area of manual work.',
+        'The three clearest opportunities to start with.',
+        'A written analysis with the recommended next step.',
+      ],
+      preview: 'Result preview',
+      previewBand: 'Diagnostic recommended',
+      previewNote: 'This is the shape of the result: a score, the areas, and the next step.',
+      start: 'Start the assessment',
+      next: 'Continue',
+      back: 'Back',
+      multiHint: 'Select all that apply.',
+      contactTitle: 'Where should we send the analysis?',
+      contactHint: 'The score appears on screen. The full analysis stays on this page and, when email is active, also arrives in your inbox.',
+      name: 'Name',
+      email: 'Work email',
+      company: 'Company',
+      consent: 'I agree that HeyView may use these answers to send me the analysis and contact me about the Finance Process Diagnostic.',
+      privacy: 'Privacy Policy',
+      submit: 'See my result',
+      analyzing: 'Reviewing your answers',
+      analyzingHint: 'Scoring each area and preparing the analysis.',
+      resultTitle: 'Your result',
+      overall: 'Overall score',
+      areas: 'Score by area',
+      opportunities: 'Three opportunities to start with',
+      analysis: 'Written analysis',
+      answers: 'See what you answered',
+      emailed: 'We also sent the analysis to your email.',
+      notEmailed: 'The written analysis is on this page. Email delivery turns on when the studio configures the email service.',
+      book: 'Book a conversation',
+      diagnosticTitle: 'Finance Process Diagnostic',
+      diagnostic: 'We review how your team works and deliver a written plan of the processes worth automating first.',
+      required: 'Answer this question to continue.',
+      contactRequired: 'Add your details and agree to the use of your answers to see the result.',
+      error: 'We could not save the result. Please try again.',
+      keys: 'Keys 1 to 6 to choose, Enter to continue, left arrow to go back.',
+      questionWord: 'Question',
+      contactStep: 'Contact details',
+    };
+
+const opportunities = {
+  rekeying: es
+    ? {
+        low: 'Los mismos datos se vuelven a capturar entre sistemas. El diagnóstico puede mostrar qué traspaso conviene conectar primero.',
+        high: 'Este fue uno de los puntajes más bajos de tu resultado. El diagnóstico puede confirmar si todavía se copian datos entre sistemas.',
+      }
+    : {
+        low: 'The same data is still re-entered between systems. The diagnostic can show which handoff is worth connecting first.',
+        high: 'This was one of the lower scores in your result. The diagnostic can confirm whether data is still copied between systems.',
+      },
+  reconciliation: es
+    ? {
+        low: 'La conciliación todavía depende de exportar y cruzar filas a mano. Ese trabajo se puede ordenar antes de cambiar de sistema.',
+        high: 'Este fue uno de los puntajes más bajos de tu resultado. El diagnóstico puede confirmar cuánto de la conciliación sigue siendo manual.',
+      }
+    : {
+        low: 'Reconciliation still depends on exporting and matching rows by hand. That work can be cleaned up before any system change.',
+        high: 'This was one of the lower scores in your result. The diagnostic can confirm how much of reconciliation is still manual.',
+      },
+  approvals: es
+    ? {
+        low: 'Las aprobaciones viven en el correo o en conversaciones sueltas. Un registro claro reduce la búsqueda y los retrasos.',
+        high: 'Este fue uno de los puntajes más bajos de tu resultado. El diagnóstico puede confirmar si las aprobaciones quedan registradas en un solo lugar.',
+      }
+    : {
+        low: 'Approvals still live in email or loose conversations. A clear record cuts searching and delays.',
+        high: 'This was one of the lower scores in your result. The diagnostic can confirm whether approvals are recorded in one place.',
+      },
+  close: es
+    ? {
+        low: 'El cierre se alarga porque varias personas esperan un archivo o a otro equipo. Conviene mapear esas esperas primero.',
+        high: 'Este fue uno de los puntajes más bajos de tu resultado. El diagnóstico puede confirmar dónde se espera durante el cierre.',
+      }
+    : {
+        low: 'The close runs long because people wait on one file or another team. Those waits are worth mapping first.',
+        high: 'This was one of the lower scores in your result. The diagnostic can confirm where the close still waits on other people.',
+      },
+  reporting: es
+    ? {
+        low: 'Los reportes se reconstruyen cada mes. Un flujo estable evita repetir la misma limpieza y el mismo pegado.',
+        high: 'Este fue uno de los puntajes más bajos de tu resultado. El diagnóstico puede confirmar cuánto del reporte mensual se rehace a mano.',
+      }
+    : {
+        low: 'Reports are rebuilt every month. A stable flow avoids repeating the same cleanup and paste.',
+        high: 'This was one of the lower scores in your result. The diagnostic can confirm how much of the monthly report is rebuilt by hand.',
+      },
+  knowledge: es
+    ? {
+        low: 'Un proceso clave depende de una sola persona. Documentar y simplificar ese paso reduce el riesgo cuando esa persona no está.',
+        high: 'Este fue uno de los puntajes más bajos de tu resultado. El diagnóstico puede confirmar qué proceso depende de una sola persona.',
+      }
+    : {
+        low: 'A key process depends on one person. Documenting and simplifying that step lowers the risk when they are away.',
+        high: 'This was one of the lower scores in your result. The diagnostic can confirm which process still depends on one person.',
+      },
+};
+
+const radarLabels = es
+  ? {
+      rekeying: 'Digitar',
+      reconciliation: 'Conciliar',
+      approvals: 'Aprobar',
+      close: 'Cierre',
+      reporting: 'Reportes',
+      knowledge: 'Conocimiento',
+    }
+  : {
+      rekeying: 'Re-keying',
+      reconciliation: 'Reconcile',
+      approvals: 'Approvals',
+      close: 'Close',
+      reporting: 'Reporting',
+      knowledge: 'Knowledge',
+    };
+---
+
+<section class="scorecard px-5 md:px-16 py-12 md:py-20">
+  <div id="scorecard-intro" class="max-w-5xl">
+    <p class="eyebrow text-accent-green mb-4">{copy.eyebrow}</p>
+    <h1 class="font-serif text-[40px] md:text-[60px] text-navy leading-[1.05] max-w-3xl">{copy.title}</h1>
+    <p class="font-sans text-[17px] md:text-[19px] text-muted leading-relaxed max-w-2xl mt-6">{copy.intro}</p>
+    <div class="flex flex-wrap gap-3 mt-6">
+      <span class="meta-chip">{copy.time}</span>
+      <span class="meta-chip">{copy.questionsMeta}</span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-12">
+      <div class="intro-panel">
+        <p class="eyebrow text-accent mb-5">{copy.getsTitle}</p>
+        <ul class="space-y-4">
+          {copy.gets.map((item) => (
+            <li class="flex gap-3 font-sans text-[15px] text-navy leading-relaxed">
+              <span class="mt-2 w-1.5 h-1.5 bg-accent shrink-0"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <button type="button" id="scorecard-start" class="mt-8 bg-navy text-cream px-8 py-4 font-sans text-[13px] font-medium">{copy.start}</button>
+      </div>
+
+      <div class="intro-preview">
+        <p class="eyebrow mb-6" style="color:rgba(245,240,232,0.55);">{copy.preview}</p>
+        <div class="flex items-center gap-5 md:gap-6">
+          <div class="score-ring score-ring-preview" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(245,240,232,0.15)" stroke-width="8"></circle>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#A87C52" stroke-width="8" stroke-dasharray="326.7" stroke-dashoffset="124" transform="rotate(-90 60 60)"></circle>
+            </svg>
+            <span>62</span>
+          </div>
+          <div>
+            <p class="font-serif text-[26px] md:text-[28px] leading-tight">{copy.previewBand}</p>
+            <p class="font-sans text-[14px] mt-3 leading-relaxed" style="color:rgba(245,240,232,0.7);">{copy.previewNote}</p>
+          </div>
+        </div>
+        <div class="mt-8 space-y-3" aria-hidden="true">
+          <div class="preview-bar"><span style="width:72%"></span></div>
+          <div class="preview-bar"><span style="width:48%"></span></div>
+          <div class="preview-bar"><span style="width:34%"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <form id="scorecard-form" class="max-w-3xl" hidden novalidate>
+    <div class="flex items-end justify-between gap-4 mb-3">
+      <p id="scorecard-progress-label" class="font-sans text-[13px] text-muted" aria-live="polite"></p>
+      <p id="scorecard-keys" class="font-sans text-[12px] text-muted hidden md:block">{copy.keys}</p>
+    </div>
+    <div
+      class="progress-track"
+      id="scorecard-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <span id="scorecard-progress-bar"></span>
+    </div>
+    <div id="scorecard-steps" class="step-ticks" aria-hidden="true"></div>
+
+    <div class="scorecard-card mt-5">
+      <div id="scorecard-step" class="scorecard-pane"></div>
+
+      <div id="scorecard-contact" class="scorecard-pane" hidden>
+        <h2 class="font-serif text-[28px] md:text-[32px] text-navy leading-tight" tabindex="-1">{copy.contactTitle}</h2>
+        <p class="font-sans text-[14px] text-muted mt-3 mb-5">{copy.contactHint}</p>
+        <label class="block mb-3 font-sans text-[14px] text-navy">{copy.name}
+          <input name="name" required autocomplete="name" class="score-input" />
+        </label>
+        <label class="block mb-3 font-sans text-[14px] text-navy">{copy.email}
+          <input name="email" type="email" required autocomplete="email" class="score-input" />
+        </label>
+        <label class="block mb-3 font-sans text-[14px] text-navy">{copy.company}
+          <input name="company" required autocomplete="organization" class="score-input" />
+        </label>
+        <label class="flex gap-3 items-start font-sans text-[14px] text-muted mb-3">
+          <input name="consent" type="checkbox" class="mt-1" />
+          <span>{copy.consent} <a class="underline" href="/privacy-policy">{copy.privacy}</a></span>
+        </label>
+        <div class="hidden" aria-hidden="true">
+          <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <div id="turnstile-slot"></div>
+      </div>
+
+      <div class="scorecard-footer">
+        <p id="scorecard-error" class="scorecard-error font-sans text-[14px] text-navy" role="alert"></p>
+        <div class="scorecard-actions">
+          <button type="button" id="scorecard-back" class="score-btn score-btn-secondary">{copy.back}</button>
+          <button type="button" id="scorecard-next" class="score-btn score-btn-primary">{copy.next}</button>
+          <button type="submit" id="scorecard-submit" hidden class="score-btn score-btn-primary">{copy.submit}</button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div id="scorecard-analyzing" class="max-w-3xl scorecard-card analyzing" hidden aria-live="polite">
+    <div class="analyzing-bar" aria-hidden="true"><span></span></div>
+    <h2 class="font-serif text-[32px] text-navy mt-8">{copy.analyzing}</h2>
+    <p class="font-sans text-[15px] text-muted mt-3">{copy.analyzingHint}</p>
+  </div>
+
+  <div id="scorecard-result" hidden class="max-w-5xl result-reveal">
+    <p class="eyebrow text-accent-green mb-4">{copy.resultTitle}</p>
+    <div class="result-hero">
+      <div class="score-ring" id="scorecard-ring" role="img" aria-labelledby="scorecard-overall-label">
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="80" r="68" fill="none" stroke="#E7E1D6" stroke-width="10"></circle>
+          <circle id="scorecard-ring-value" cx="80" cy="80" r="68" fill="none" stroke="#A87C52" stroke-width="10" stroke-dasharray="427.3" stroke-dashoffset="427.3" transform="rotate(-90 80 80)"></circle>
+        </svg>
+        <div>
+          <strong id="scorecard-overall">0</strong>
+          <span id="scorecard-overall-label">/ 100</span>
+        </div>
+      </div>
+      <div>
+        <p id="scorecard-band-name" class="band-chip"></p>
+        <h2 class="font-serif text-[32px] md:text-[40px] text-navy leading-tight mt-4">{copy.overall}</h2>
+        <p id="scorecard-band" class="font-sans text-[16px] text-muted leading-relaxed mt-4 max-w-xl"></p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12 items-center">
+      <div>
+        <p class="eyebrow text-accent mb-5">{copy.areas}</p>
+        <ul id="scorecard-areas" class="space-y-4"></ul>
+      </div>
+      <div class="radar-wrap">
+        <svg id="scorecard-radar" viewBox="0 0 360 320" role="img" aria-label={copy.areas}></svg>
+      </div>
+    </div>
+
+    <p class="eyebrow text-accent mt-14 mb-5">{copy.opportunities}</p>
+    <div id="scorecard-opportunities" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+    <div class="mt-12">
+      <p class="eyebrow text-accent mb-4">{copy.analysis}</p>
+      <div id="scorecard-analysis" class="analysis-copy"></div>
+    </div>
+
+    <details class="mt-8 answer-panel">
+      <summary class="font-sans text-[14px] text-navy cursor-pointer">{copy.answers}</summary>
+      <ul id="scorecard-answer-list" class="mt-4 space-y-3"></ul>
+    </details>
+
+    <p id="scorecard-mail-note" class="font-sans text-[14px] text-muted mt-8"></p>
+
+    <div class="mt-10 p-6 md:p-8 bg-navy">
+      <p class="eyebrow mb-3" style="color:#A87C52;">{copy.diagnosticTitle}</p>
+      <p class="font-serif text-[26px] md:text-[28px] text-cream leading-tight max-w-2xl">{copy.diagnostic}</p>
+      <button type="button" id="scorecard-book" class="mt-6 bg-cream text-navy px-8 py-4 font-sans text-[13px] font-medium">{copy.book}</button>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .scorecard .meta-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border: 0.5px solid #E7E1D6;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1E2A38;
+  }
+  .scorecard .intro-panel {
+    padding: 24px;
+    border: 0.5px solid #E7E1D6;
+    background: #F5F0E8;
+  }
+  .scorecard .intro-preview {
+    padding: 24px;
+    background: #1E2A38;
+    color: #F5F0E8;
+  }
+  @media (min-width: 768px) {
+    .scorecard .intro-panel,
+    .scorecard .intro-preview { padding: 32px; }
+  }
+  .scorecard .scorecard-card {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    max-height: calc(100dvh - 168px);
+    border: 0.5px solid #E7E1D6;
+    background: #F5F0E8;
+    padding: 22px 18px 16px;
+    overflow: hidden;
+  }
+  @media (min-width: 768px) {
+    .scorecard .scorecard-card {
+      height: 560px;
+      max-height: none;
+      padding: 32px 32px 24px;
+    }
+  }
+  .scorecard .scorecard-pane {
+    flex: 0 1 auto;
+    min-height: 0;
+    height: auto;
+    overflow-y: auto;
+  }
+  @media (min-width: 768px) {
+    .scorecard .scorecard-pane { flex: 1 1 auto; }
+  }
+  .scorecard .scorecard-footer {
+    flex: 0 0 auto;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 0.5px solid #E7E1D6;
+    background: #F5F0E8;
+  }
+  .scorecard .scorecard-error {
+    min-height: 21px;
+    margin: 0 0 12px;
+    line-height: 21px;
+    visibility: hidden;
+  }
+  .scorecard .scorecard-error.is-visible { visibility: visible; }
+  .scorecard .scorecard-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .scorecard .score-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0;
+    min-height: 48px;
+    height: 48px;
+    padding: 0 18px;
+    border: 1px solid #1E2A38;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .scorecard .score-btn-secondary {
+    background: #FBF8F3;
+    color: #1E2A38;
+  }
+  .scorecard .score-btn-primary {
+    background: #1E2A38;
+    color: #F5F0E8;
+  }
+  .scorecard .score-btn:hover { opacity: 0.92; }
+  .scorecard .score-btn:focus-visible {
+    outline: 2px solid #A87C52;
+    outline-offset: 2px;
+  }
+  .scorecard .score-btn[hidden] { display: none; }
+  @media (min-width: 768px) {
+    .scorecard .score-btn {
+      flex: 0 0 auto;
+      min-width: 148px;
+      padding: 0 28px;
+    }
+  }
+  .scorecard .progress-track { height: 3px; background: #E7E1D6; }
+  .scorecard .progress-track span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #1E2A38;
+    transition: width 280ms ease;
+  }
+  .scorecard .step-ticks {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 4px;
+    margin-top: 10px;
+  }
+  .scorecard .step-ticks span {
+    display: block;
+    height: 3px;
+    background: #E7E1D6;
+  }
+  .scorecard .step-ticks span.is-done { background: #1E2A38; }
+  .scorecard .step-ticks span.is-current { background: #A87C52; }
+  .scorecard .score-option {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border: 0.5px solid #D9D0C3;
+    background: #FBF8F3;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  }
+  .scorecard .score-option:hover { border-color: #1E2A38; }
+  .scorecard .score-option.is-selected {
+    border-color: #1E2A38;
+    background: rgba(30, 42, 56, 0.06);
+  }
+  .scorecard .score-option:active { transform: translateY(1px); }
+  .scorecard .score-key {
+    flex: 0 0 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.5px solid #D9D0C3;
+    font-size: 11px;
+    color: #3A4350;
+    background: #F5F0E8;
+  }
+  .scorecard .score-option.is-selected .score-key {
+    border-color: #1E2A38;
+    background: #1E2A38;
+    color: #F5F0E8;
+  }
+  .scorecard .score-input {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    background: #FBF8F3;
+    padding: 10px 12px;
+    border: 0.5px solid #D9D0C3;
+    color: #1E2A38;
+  }
+  .scorecard .score-ring { position: relative; width: 180px; height: 180px; flex: 0 0 auto; }
+  .scorecard .score-ring svg { width: 100%; height: 100%; }
+  .scorecard .score-ring > div {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .scorecard .score-ring strong {
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 48px;
+    color: #1E2A38;
+    line-height: 1;
+  }
+  .scorecard .score-ring span { font-size: 13px; color: #3A4350; }
+  .scorecard .score-ring-preview { width: 112px; height: 112px; color: #F5F0E8; }
+  .scorecard .score-ring-preview span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 32px;
+    color: #F5F0E8;
+  }
+  .scorecard .preview-bar { height: 6px; background: rgba(245, 240, 232, 0.12); }
+  .scorecard .preview-bar span { display: block; height: 100%; background: #A87C52; }
+  .scorecard #scorecard-result { scroll-margin-top: 104px; }
+  .scorecard .result-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  @media (min-width: 768px) {
+    .scorecard .result-hero { grid-template-columns: 200px 1fr; }
+  }
+  .scorecard .band-chip {
+    display: inline-block;
+    padding: 6px 10px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .scorecard .band-ready { background: #1E2A38; color: #F5F0E8; }
+  .scorecard .band-diagnostic { background: #A87C52; color: #F5F0E8; }
+  .scorecard .band-manual { background: #1E2A38; color: #F5F0E8; border-bottom: 3px solid #A87C52; }
+  .scorecard .area-bar { height: 6px; background: #E7E1D6; margin-top: 8px; }
+  .scorecard .area-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #1E2A38;
+    transition: width 700ms ease;
+  }
+  .scorecard .area-bar span.tone-low { background: #1E2A38; }
+  .scorecard .area-bar span.tone-mid { background: #A87C52; }
+  .scorecard .area-bar span.tone-high { background: #526251; }
+  .scorecard .radar-wrap { width: 100%; max-width: 420px; margin: 0 auto; }
+  .scorecard .radar-wrap svg { width: 100%; height: auto; display: block; }
+  .scorecard .radar-shape {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: radar-in 700ms ease;
+  }
+  .scorecard .opportunity-card {
+    border: 0.5px solid #E7E1D6;
+    padding: 20px;
+    min-height: 180px;
+    background: #F5F0E8;
+  }
+  .scorecard .analysis-copy p {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.7;
+    color: #3A4350;
+    margin: 0 0 14px;
+  }
+  .scorecard .answer-panel {
+    padding: 18px 20px;
+    border: 0.5px solid #E7E1D6;
+  }
+  .scorecard .analyzing {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 280px;
+  }
+  @media (min-width: 768px) {
+    .scorecard .analyzing { min-height: 0; }
+  }
+  .scorecard .analyzing[hidden],
+  .scorecard .scorecard-pane[hidden],
+  .scorecard #scorecard-form[hidden],
+  .scorecard #scorecard-intro[hidden],
+  .scorecard #scorecard-result[hidden] {
+    display: none !important;
+  }
+  .scorecard .analyzing-bar {
+    width: 160px;
+    height: 3px;
+    background: #E7E1D6;
+    overflow: hidden;
+  }
+  .scorecard .analyzing-bar span {
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: #1E2A38;
+    animation: slide 900ms ease-in-out infinite;
+  }
+  .scorecard .pane-in { animation: rise 280ms ease; }
+  .scorecard .result-reveal { animation: rise 420ms ease; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(280%); }
+  }
+  @keyframes radar-in {
+    from { opacity: 0; transform: scale(0.72); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scorecard .progress-track span,
+    .scorecard .score-option,
+    .scorecard .area-bar span,
+    .scorecard .analyzing-bar span,
+    .scorecard .pane-in,
+    .scorecard .result-reveal,
+    .scorecard .radar-shape {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<script define:vars={{ questions: QUESTIONS, locale, copy, areaLabels: AREA_LABELS, opportunities, radarLabels }}>
+  const intro = document.getElementById('scorecard-intro');
+  const form = document.getElementById('scorecard-form');
+  const stepEl = document.getElementById('scorecard-step');
+  const contactEl = document.getElementById('scorecard-contact');
+  const progressLabel = document.getElementById('scorecard-progress-label');
+  const progressBar = document.getElementById('scorecard-progress-bar');
+  const progressTrack = document.getElementById('scorecard-progress');
+  const stepsEl = document.getElementById('scorecard-steps');
+  const keysHint = document.getElementById('scorecard-keys');
+  const errorEl = document.getElementById('scorecard-error');
+  const backBtn = document.getElementById('scorecard-back');
+  const nextBtn = document.getElementById('scorecard-next');
+  const submitBtn = document.getElementById('scorecard-submit');
+  const analyzingEl = document.getElementById('scorecard-analyzing');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const answers = {};
+  let index = 0;
+  let turnstileToken = '';
+  let mode = 'intro';
+  let advanceTimer = 0;
+
+  stepsEl.innerHTML = questions.map(() => '<span></span>').join('');
+
+  function showError(message) {
+    errorEl.textContent = message || '';
+    errorEl.classList.toggle('is-visible', Boolean(message));
+  }
+
+  function questionMarkup(question, current, questionNumber) {
+    const groupRole = question.type === 'multi' ? 'group' : 'radiogroup';
+    const options = question.options.map((option, optionIndex) => {
+      const selected = question.type === 'multi'
+        ? Array.isArray(current) && current.includes(option.id)
+        : current === option.id;
+      const optionRole = question.type === 'multi' ? 'checkbox' : 'radio';
+      return `<button type="button" class="score-option ${selected ? 'is-selected' : ''}" data-option="${option.id}" role="${optionRole}" aria-checked="${selected}">
+        <span class="score-key">${optionIndex + 1}</span>
+        <span class="font-sans text-[15px] text-navy leading-relaxed">${option[locale]}</span>
+      </button>`;
+    }).join('');
+    const hint = question.type === 'multi'
+      ? `<p class="font-sans text-[13px] text-muted mb-4">${copy.multiHint}</p>`
+      : '';
+    return `<p class="eyebrow text-accent mb-3">${copy.questionWord} ${questionNumber}</p><h2 class="font-serif text-[24px] md:text-[30px] text-navy leading-tight mb-4" tabindex="-1">${question[locale]}</h2>${hint}<div role="${groupRole}" aria-label="${question[locale]}">${options}</div>`;
+  }
+
+  function fitMobileCard() {
+    const card = document.querySelector('#scorecard-form .scorecard-card');
+    if (!card) return;
+    if (window.matchMedia('(min-width: 768px)').matches) {
+      card.style.maxHeight = '';
+      return;
+    }
+    const top = card.getBoundingClientRect().top;
+    const available = Math.floor(window.innerHeight - top - 12);
+    card.style.maxHeight = `${Math.max(280, available)}px`;
+  }
+
+  function animatePane(el) {
+    if (reduceMotion) return;
+    el.classList.remove('pane-in');
+    void el.offsetWidth;
+    el.classList.add('pane-in');
+  }
+
+  function setProgress(current, total, label) {
+    const pct = Math.round((current / total) * 100);
+    progressLabel.textContent = label;
+    progressBar.style.width = `${pct}%`;
+    progressTrack.setAttribute('aria-valuenow', String(pct));
+    [...stepsEl.children].forEach((tick, tickIndex) => {
+      tick.classList.toggle('is-done', tickIndex < current - 1);
+      tick.classList.toggle('is-current', tickIndex === current - 1);
+    });
+  }
+
+  function renderQuestion() {
+    mode = 'question';
+    window.clearTimeout(advanceTimer);
+    const question = questions[index];
+    const current = answers[question.id];
+    setProgress(index + 1, questions.length, `${copy.questionWord} ${index + 1} / ${questions.length}`);
+    stepEl.innerHTML = questionMarkup(question, current, index + 1);
+    contactEl.hidden = true;
+    stepEl.hidden = false;
+    nextBtn.hidden = false;
+    submitBtn.hidden = true;
+    backBtn.hidden = false;
+    if (keysHint) keysHint.hidden = false;
+    stepEl.scrollTop = 0;
+    fitMobileCard();
+    animatePane(stepEl);
+    stepEl.querySelectorAll('.score-option').forEach((button) => {
+      button.addEventListener('click', () => selectOption(button.dataset.option));
+    });
+    stepEl.querySelector('h2')?.focus({ preventScroll: true });
+  }
+
+  function selectOption(optionId) {
+    const question = questions[index];
+    if (question.type === 'multi') {
+      const current = Array.isArray(answers[question.id]) ? [...answers[question.id]] : [];
+      answers[question.id] = current.includes(optionId)
+        ? current.filter((id) => id !== optionId)
+        : [...current, optionId];
+      renderQuestion();
+      showError('');
+      return;
+    }
+    answers[question.id] = optionId;
+    renderQuestion();
+    showError('');
+    if (!reduceMotion) {
+      advanceTimer = window.setTimeout(() => goNext(), 280);
+    }
+  }
+
+  function questionAnswered() {
+    const question = questions[index];
+    const value = answers[question.id];
+    return question.type === 'multi' ? Array.isArray(value) && value.length > 0 : Boolean(value);
+  }
+
+  function showContact() {
+    mode = 'contact';
+    window.clearTimeout(advanceTimer);
+    stepEl.hidden = true;
+    contactEl.hidden = false;
+    nextBtn.hidden = true;
+    submitBtn.hidden = false;
+    backBtn.hidden = false;
+    if (keysHint) keysHint.hidden = true;
+    setProgress(questions.length, questions.length, copy.contactStep);
+    [...stepsEl.children].forEach((tick) => {
+      tick.classList.add('is-done');
+      tick.classList.remove('is-current');
+    });
+    contactEl.scrollTop = 0;
+    fitMobileCard();
+    animatePane(contactEl);
+    contactEl.querySelector('h2')?.focus({ preventScroll: true });
+  }
+
+  function goBack() {
+    showError('');
+    window.clearTimeout(advanceTimer);
+    if (mode === 'contact') {
+      index = questions.length - 1;
+      renderQuestion();
+      return;
+    }
+    if (mode === 'question' && index > 0) {
+      index -= 1;
+      renderQuestion();
+      return;
+    }
+    if (mode === 'question') {
+      mode = 'intro';
+      form.hidden = true;
+      intro.hidden = false;
+      document.getElementById('scorecard-start')?.focus();
+    }
+  }
+
+  function goNext() {
+    if (mode !== 'question') return;
+    window.clearTimeout(advanceTimer);
+    if (!questionAnswered()) {
+      showError(copy.required);
+      return;
+    }
+    showError('');
+    if (index < questions.length - 1) {
+      index += 1;
+      renderQuestion();
+    } else {
+      showContact();
+    }
+  }
+
+  document.getElementById('scorecard-start').addEventListener('click', () => {
+    intro.hidden = true;
+    form.hidden = false;
+    index = 0;
+    renderQuestion();
+    fitMobileCard();
+  });
+  window.addEventListener('resize', fitMobileCard);
+  backBtn.addEventListener('click', goBack);
+  nextBtn.addEventListener('click', goNext);
+
+  document.addEventListener('keydown', (event) => {
+    if (mode !== 'question' || event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target;
+    const typing = target instanceof HTMLElement && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA');
+    if (typing) return;
+    if (event.key >= '1' && event.key <= '9') {
+      const option = questions[index].options[Number(event.key) - 1];
+      if (option) {
+        event.preventDefault();
+        selectOption(option.id);
+      }
+    } else if (event.key === 'Enter') {
+      if (target instanceof HTMLElement && target.classList.contains('score-option')) return;
+      event.preventDefault();
+      goNext();
+    } else if (event.key === 'Escape' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      goBack();
+    }
+  });
+
+  function polar(cx, cy, radius, angle) {
+    const rad = (Math.PI / 180) * angle;
+    return [cx + radius * Math.cos(rad), cy + radius * Math.sin(rad)];
+  }
+
+  function drawRadar(areaScores) {
+    const svg = document.getElementById('scorecard-radar');
+    const keys = Object.keys(areaScores);
+    const cx = 180;
+    const cy = 150;
+    const radius = 96;
+    const rings = [0.25, 0.5, 0.75, 1].map((scale) => {
+      const points = keys.map((_, i) => polar(cx, cy, radius * scale, -90 + (360 / keys.length) * i).join(',')).join(' ');
+      return `<polygon points="${points}" fill="none" stroke="#E7E1D6" stroke-width="1"></polygon>`;
+    }).join('');
+    const axes = keys.map((_, i) => {
+      const [x, y] = polar(cx, cy, radius, -90 + (360 / keys.length) * i);
+      return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#E7E1D6" stroke-width="1"></line>`;
+    }).join('');
+    const valuePoints = keys.map((key, i) => polar(cx, cy, radius * (areaScores[key] / 100), -90 + (360 / keys.length) * i).join(',')).join(' ');
+    const labels = keys.map((key, i) => {
+      const angle = -90 + (360 / keys.length) * i;
+      const [x, y] = polar(cx, cy, radius + 26, angle);
+      const anchor = Math.abs(Math.cos((Math.PI / 180) * angle)) < 0.3 ? 'middle' : (Math.cos((Math.PI / 180) * angle) > 0 ? 'start' : 'end');
+      return `<text x="${x}" y="${y + 4}" text-anchor="${anchor}" font-size="11" fill="#3A4350">${radarLabels[key]}</text>`;
+    }).join('');
+    svg.innerHTML = `${rings}${axes}<g class="radar-shape"><polygon points="${valuePoints}" fill="rgba(168,124,82,0.18)" stroke="#A87C52" stroke-width="2"></polygon></g>${labels}`;
+  }
+
+  function toneFor(score) {
+    if (score < 40) return 'tone-low';
+    if (score < 70) return 'tone-mid';
+    return 'tone-high';
+  }
+
+  function ringColor(band) {
+    if (band === 'ready') return '#526251';
+    if (band === 'diagnostic') return '#A87C52';
+    return '#1E2A38';
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;');
+  }
+
+  function analysisParagraphs(report) {
+    const text = String(report || '');
+    const markers = locale === 'es'
+      ? ['Lo que respondiste:', 'Puntaje por área:']
+      : ['What you told us:', 'Score by area:'];
+    let cleaned = text;
+    for (const marker of markers) {
+      const start = cleaned.indexOf(marker);
+      if (start === -1) continue;
+      const after = cleaned.slice(start + marker.length);
+      const nextBreak = after.search(/\n\n/);
+      cleaned = nextBreak === -1
+        ? cleaned.slice(0, start).trim()
+        : `${cleaned.slice(0, start).trim()}\n\n${after.slice(nextBreak).trim()}`;
+    }
+    return cleaned
+      .split(/\n{2,}/)
+      .map((block) => block.trim())
+      .filter(Boolean)
+      .map((block) => `<p>${escapeHtml(block).replaceAll('\n', '<br>')}</p>`)
+      .join('');
+  }
+
+  function renderResults(result, submittedAnswers) {
+    mode = 'result';
+    const resultEl = document.getElementById('scorecard-result');
+    resultEl.hidden = false;
+    const score = result.scores.overall;
+    document.getElementById('scorecard-band').textContent = result.band.summary;
+    const bandName = document.getElementById('scorecard-band-name');
+    bandName.textContent = result.band.name;
+    bandName.className = `band-chip band-${result.scores.band}`;
+
+    const ring = document.getElementById('scorecard-ring-value');
+    ring.setAttribute('stroke', ringColor(result.scores.band));
+    const circumference = 427.3;
+    const overallEl = document.getElementById('scorecard-overall');
+    document.getElementById('scorecard-ring').setAttribute('aria-label', `${score} / 100`);
+    if (reduceMotion) {
+      ring.style.strokeDashoffset = String(circumference * (1 - score / 100));
+      overallEl.textContent = String(score);
+    } else {
+      requestAnimationFrame(() => {
+        ring.style.transition = 'stroke-dashoffset 900ms ease';
+        ring.style.strokeDashoffset = String(circumference * (1 - score / 100));
+      });
+      const start = performance.now();
+      const tick = (now) => {
+        const progress = Math.min((now - start) / 900, 1);
+        overallEl.textContent = String(Math.round(score * progress));
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    document.getElementById('scorecard-areas').innerHTML = Object.entries(result.scores.areaScores).map(([area, value]) => `
+      <li>
+        <div class="flex justify-between gap-4 font-sans text-[14px] text-navy"><span>${areaLabels[area][locale]}</span><span>${value}</span></div>
+        <div class="area-bar"><span class="${toneFor(value)}" data-score="${value}"></span></div>
+      </li>`).join('');
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.area-bar span').forEach((bar) => {
+        bar.style.width = `${bar.dataset.score}%`;
+      });
+    });
+    drawRadar(result.scores.areaScores);
+
+    const weakest = Object.entries(result.scores.areaScores).sort((a, b) => a[1] - b[1]).slice(0, 3);
+    document.getElementById('scorecard-opportunities').innerHTML = weakest.map(([area, value]) => `
+      <article class="opportunity-card">
+        <p class="eyebrow text-accent">${value} / 100</p>
+        <h3 class="font-serif text-[22px] text-navy mt-3 leading-tight">${areaLabels[area][locale]}</h3>
+        <p class="font-sans text-[14px] text-muted leading-relaxed mt-3">${value < 70 ? opportunities[area].low : opportunities[area].high}</p>
+      </article>`).join('');
+
+    document.getElementById('scorecard-analysis').innerHTML = analysisParagraphs(result.onScreenReport);
+
+    document.getElementById('scorecard-answer-list').innerHTML = questions.map((question) => {
+      const value = submittedAnswers[question.id];
+      const labels = Array.isArray(value)
+        ? value.map((id) => question.options.find((option) => option.id === id)?.[locale]).join(', ')
+        : question.options.find((option) => option.id === value)?.[locale];
+      return `<li class="font-sans text-[14px] text-muted"><span class="text-navy">${question[locale]}</span><br>${labels}</li>`;
+    }).join('');
+
+    document.getElementById('scorecard-mail-note').textContent = result.emailed ? copy.emailed : copy.notEmailed;
+    resultEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const email = String(data.get('email') || '');
+    if (!data.get('name') || !email.includes('@') || !data.get('company') || !data.get('consent')) {
+      showError(copy.contactRequired);
+      return;
+    }
+    showError('');
+    submitBtn.disabled = true;
+    form.hidden = true;
+    analyzingEl.hidden = false;
+    const started = Date.now();
+    try {
+      const response = await fetch('/api/scorecard', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          locale,
+          name: data.get('name'),
+          email,
+          company: data.get('company'),
+          consent: true,
+          website: data.get('website'),
+          turnstileToken,
+          answers,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || 'failed');
+      const wait = reduceMotion ? 0 : Math.max(0, 1200 - (Date.now() - started));
+      await new Promise((resolve) => setTimeout(resolve, wait));
+      analyzingEl.hidden = true;
+      renderResults(result, answers);
+    } catch (error) {
+      analyzingEl.hidden = true;
+      form.hidden = false;
+      showContact();
+      showError(copy.error);
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  document.getElementById('scorecard-book').addEventListener('click', () => {
+    if (window.Cal?.ns?.discovery) {
+      window.Cal.ns.discovery('modal', { calLink: 'heyview/discovery' });
+    } else {
+      window.open('https://cal.com/heyview/discovery', '_blank', 'noopener');
+    }
+  });
+
+  fetch('/api/scorecard').then((response) => response.json()).then((config) => {
+    if (!config.turnstileSiteKey) return;
+    const slot = document.getElementById('turnstile-slot');
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.onload = () => {
+      window.turnstile.render(slot, {
+        sitekey: config.turnstileSiteKey,
+        callback: (token) => { turnstileToken = token; },
+      });
+    };
+    document.head.appendChild(script);
+  }).catch(() => {});
+</script>

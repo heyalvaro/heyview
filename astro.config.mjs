@@ -19,6 +19,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      filter: (page) => !page.includes('/scorecard'),
       i18n: {
         defaultLocale: 'en',
         // @astrojs/sitemap only allows letters and hyphens here, so plain
