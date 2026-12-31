@@ -268,14 +268,15 @@ const radarLabels = es
         </div>
         <div id="turnstile-slot"></div>
       </div>
-    </div>
 
-    <p id="scorecard-error" class="font-sans text-[14px] text-navy mt-4" hidden role="alert"></p>
-
-    <div class="flex gap-3 mt-5">
-      <button type="button" id="scorecard-back" class="px-6 py-3 font-sans text-[13px] text-navy" style="border:0.5px solid #1E2A38;">{copy.back}</button>
-      <button type="button" id="scorecard-next" class="px-6 py-3 font-sans text-[13px] bg-navy text-cream">{copy.next}</button>
-      <button type="submit" id="scorecard-submit" hidden class="px-6 py-3 font-sans text-[13px] bg-navy text-cream">{copy.submit}</button>
+      <div class="scorecard-footer">
+        <p id="scorecard-error" class="scorecard-error font-sans text-[14px] text-navy" role="alert"></p>
+        <div class="scorecard-actions">
+          <button type="button" id="scorecard-back" class="score-btn score-btn-secondary">{copy.back}</button>
+          <button type="button" id="scorecard-next" class="score-btn score-btn-primary">{copy.next}</button>
+          <button type="submit" id="scorecard-submit" hidden class="score-btn score-btn-primary">{copy.submit}</button>
+        </div>
+      </div>
     </div>
   </form>
 
@@ -365,18 +366,86 @@ const radarLabels = es
     .scorecard .intro-preview { padding: 32px; }
   }
   .scorecard .scorecard-card {
-    height: 560px;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    max-height: calc(100dvh - 168px);
     border: 0.5px solid #E7E1D6;
     background: #F5F0E8;
-    padding: 22px 18px;
+    padding: 22px 18px 16px;
     overflow: hidden;
   }
   @media (min-width: 768px) {
-    .scorecard .scorecard-card { height: 520px; padding: 32px; }
+    .scorecard .scorecard-card {
+      height: 560px;
+      max-height: none;
+      padding: 32px 32px 24px;
+    }
   }
   .scorecard .scorecard-pane {
-    height: 100%;
+    flex: 0 1 auto;
+    min-height: 0;
+    height: auto;
     overflow-y: auto;
+  }
+  @media (min-width: 768px) {
+    .scorecard .scorecard-pane { flex: 1 1 auto; }
+  }
+  .scorecard .scorecard-footer {
+    flex: 0 0 auto;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 0.5px solid #E7E1D6;
+    background: #F5F0E8;
+  }
+  .scorecard .scorecard-error {
+    min-height: 21px;
+    margin: 0 0 12px;
+    line-height: 21px;
+    visibility: hidden;
+  }
+  .scorecard .scorecard-error.is-visible { visibility: visible; }
+  .scorecard .scorecard-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .scorecard .score-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0;
+    min-height: 48px;
+    height: 48px;
+    padding: 0 18px;
+    border: 1px solid #1E2A38;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .scorecard .score-btn-secondary {
+    background: #FBF8F3;
+    color: #1E2A38;
+  }
+  .scorecard .score-btn-primary {
+    background: #1E2A38;
+    color: #F5F0E8;
+  }
+  .scorecard .score-btn:hover { opacity: 0.92; }
+  .scorecard .score-btn:focus-visible {
+    outline: 2px solid #A87C52;
+    outline-offset: 2px;
+  }
+  .scorecard .score-btn[hidden] { display: none; }
+  @media (min-width: 768px) {
+    .scorecard .score-btn {
+      flex: 0 0 auto;
+      min-width: 148px;
+      padding: 0 28px;
+    }
   }
   .scorecard .progress-track { height: 3px; background: #E7E1D6; }
   .scorecard .progress-track span {
@@ -534,6 +603,10 @@ const radarLabels = es
     display: flex;
     flex-direction: column;
     justify-content: center;
+    min-height: 280px;
+  }
+  @media (min-width: 768px) {
+    .scorecard .analyzing { min-height: 0; }
   }
   .scorecard .analyzing[hidden],
   .scorecard .scorecard-pane[hidden],
@@ -608,8 +681,38 @@ const radarLabels = es
   stepsEl.innerHTML = questions.map(() => '<span></span>').join('');
 
   function showError(message) {
-    errorEl.hidden = !message;
     errorEl.textContent = message || '';
+    errorEl.classList.toggle('is-visible', Boolean(message));
+  }
+
+  function questionMarkup(question, current, questionNumber) {
+    const groupRole = question.type === 'multi' ? 'group' : 'radiogroup';
+    const options = question.options.map((option, optionIndex) => {
+      const selected = question.type === 'multi'
+        ? Array.isArray(current) && current.includes(option.id)
+        : current === option.id;
+      const optionRole = question.type === 'multi' ? 'checkbox' : 'radio';
+      return `<button type="button" class="score-option ${selected ? 'is-selected' : ''}" data-option="${option.id}" role="${optionRole}" aria-checked="${selected}">
+        <span class="score-key">${optionIndex + 1}</span>
+        <span class="font-sans text-[15px] text-navy leading-relaxed">${option[locale]}</span>
+      </button>`;
+    }).join('');
+    const hint = question.type === 'multi'
+      ? `<p class="font-sans text-[13px] text-muted mb-4">${copy.multiHint}</p>`
+      : '';
+    return `<p class="eyebrow text-accent mb-3">${copy.questionWord} ${questionNumber}</p><h2 class="font-serif text-[24px] md:text-[30px] text-navy leading-tight mb-4" tabindex="-1">${question[locale]}</h2>${hint}<div role="${groupRole}" aria-label="${question[locale]}">${options}</div>`;
+  }
+
+  function fitMobileCard() {
+    const card = document.querySelector('#scorecard-form .scorecard-card');
+    if (!card) return;
+    if (window.matchMedia('(min-width: 768px)').matches) {
+      card.style.maxHeight = '';
+      return;
+    }
+    const top = card.getBoundingClientRect().top;
+    const available = Math.floor(window.innerHeight - top - 12);
+    card.style.maxHeight = `${Math.max(280, available)}px`;
   }
 
   function animatePane(el) {
@@ -636,21 +739,7 @@ const radarLabels = es
     const question = questions[index];
     const current = answers[question.id];
     setProgress(index + 1, questions.length, `${copy.questionWord} ${index + 1} / ${questions.length}`);
-    const groupRole = question.type === 'multi' ? 'group' : 'radiogroup';
-    const options = question.options.map((option, optionIndex) => {
-      const selected = question.type === 'multi'
-        ? Array.isArray(current) && current.includes(option.id)
-        : current === option.id;
-      const optionRole = question.type === 'multi' ? 'checkbox' : 'radio';
-      return `<button type="button" class="score-option ${selected ? 'is-selected' : ''}" data-option="${option.id}" role="${optionRole}" aria-checked="${selected}">
-        <span class="score-key">${optionIndex + 1}</span>
-        <span class="font-sans text-[15px] text-navy leading-relaxed">${option[locale]}</span>
-      </button>`;
-    }).join('');
-    const hint = question.type === 'multi'
-      ? `<p class="font-sans text-[13px] text-muted mb-4">${copy.multiHint}</p>`
-      : '';
-    stepEl.innerHTML = `<p class="eyebrow text-accent mb-3">${copy.questionWord} ${index + 1}</p><h2 class="font-serif text-[24px] md:text-[30px] text-navy leading-tight mb-4" tabindex="-1">${question[locale]}</h2>${hint}<div role="${groupRole}" aria-label="${question[locale]}">${options}</div>`;
+    stepEl.innerHTML = questionMarkup(question, current, index + 1);
     contactEl.hidden = true;
     stepEl.hidden = false;
     nextBtn.hidden = false;
@@ -658,6 +747,7 @@ const radarLabels = es
     backBtn.hidden = false;
     if (keysHint) keysHint.hidden = false;
     stepEl.scrollTop = 0;
+    fitMobileCard();
     animatePane(stepEl);
     stepEl.querySelectorAll('.score-option').forEach((button) => {
       button.addEventListener('click', () => selectOption(button.dataset.option));
@@ -705,6 +795,7 @@ const radarLabels = es
       tick.classList.remove('is-current');
     });
     contactEl.scrollTop = 0;
+    fitMobileCard();
     animatePane(contactEl);
     contactEl.querySelector('h2')?.focus({ preventScroll: true });
   }
@@ -751,7 +842,9 @@ const radarLabels = es
     form.hidden = false;
     index = 0;
     renderQuestion();
+    fitMobileCard();
   });
+  window.addEventListener('resize', fitMobileCard);
   backBtn.addEventListener('click', goBack);
   nextBtn.addEventListener('click', goNext);
 
