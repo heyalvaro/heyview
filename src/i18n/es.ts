@@ -6,9 +6,9 @@ const es = {
   common: {
     bookACall: 'Agenda una llamada',
     bookDiscoveryCall: 'Agenda una llamada de diagnóstico',
-    defaultTitle: 'HeyView: Sistemas de diseño e IA para operaciones complejas',
+    defaultTitle: 'HeyView: Automatización e IA para empresas en Costa Rica',
     description:
-      'Diseñamos los sistemas y experiencias que hacen tu negocio más ágil, rápido y fácil de escalar. Automatización, diseño e IA para negocios que operan con procesos complejos.',
+      'Somos un estudio de Costa Rica que automatiza los procesos de finanzas y operaciones de las empresas, sobre los sistemas que ya usan, como Microsoft 365. Empieza con un diagnóstico de tus procesos.',
     tagline: 'Claridad para sistemas complejos.',
     whatYouGet: 'Lo que obtienes',
   },
@@ -32,10 +32,11 @@ const es = {
   },
   hero: {
     eyebrow: 'IA · Automatización · Diseño',
-    headline: ['Sistemas de diseño e IA', 'para negocios que operan', 'con procesos complejos.'],
+    headline: ['Automatización e inteligencia artificial', 'para empresas'],
     subhead:
-      'Diseñamos los sistemas y experiencias que hacen tu negocio más ágil, rápido y fácil de escalar.',
+      'Somos un estudio de Costa Rica que automatiza los procesos de finanzas y operaciones de las empresas, sobre los sistemas que ya usan, como Microsoft 365. Empieza con un diagnóstico de tus procesos.',
     cta: 'Ve nuestro trabajo →',
+    bookCta: 'Agenda una conversación',
     pillars: ['Sistemas que funcionan', 'Diseño humano', 'Claridad que transforma'],
   },
   whatWeDo: {
@@ -99,7 +100,7 @@ const es = {
       {
         name: 'Alvaro Hernandez',
         role: 'Arquitecto de IA y Sistemas',
-        bio: '22 años en software empresarial e IA, diseñando sistemas para salud, finanzas y manufactura, incluyendo Johnson & Johnson.',
+        bio: '22 años en software empresarial e IA, diseñando sistemas para salud, finanzas y manufactura.',
       },
       {
         name: 'Sinaí Alfaro',
@@ -180,7 +181,7 @@ const es = {
   servicesPage: {
     title: 'Servicios: HeyView',
     description:
-      'HeyView construye automatización con IA, dashboards de operaciones e integraciones de sistemas para consultorios especializados y equipos de operaciones. Alcance fijo, manos senior, entrega en cuatro semanas.',
+      'Automatización e IA para equipos de finanzas y operaciones. HeyView construye automatización de procesos, dashboards e integraciones sobre los sistemas que ya usas.',
     hero: {
       eyebrow: 'Servicios',
       h1: 'Sistemas que funcionan un martes cualquiera.',
@@ -268,7 +269,6 @@ const es = {
           'Tu negocio corre sobre operaciones reales: citas, documentos, aprobaciones, inventario, facturación.',
           'Te ahogas en software que no genera ingresos.',
           'Algo creció rápido y los procesos no alcanzaron a seguirle el paso.',
-          'Puedes tomar esta decisión sin un comité.',
         ],
       },
       no: {
@@ -276,7 +276,7 @@ const es = {
         items: [
           'Buscas la opción más barata.',
           'Quieres un montón de presentaciones en vez de un sistema funcionando.',
-          'Tu proceso de compras es más largo que nuestra entrega.',
+          'Necesitas una solución que reemplace todos los sistemas que ya usas.',
         ],
       },
     },
@@ -291,7 +291,10 @@ const es = {
           href: '/health',
           localized: true,
         },
-        { label: 'Más industrias', body: 'Próximamente.' },
+        {
+          label: 'Diagnóstico de procesos financieros',
+          body: 'Revisamos cómo trabaja tu equipo de finanzas y te entregamos un plan por escrito con los procesos que conviene automatizar primero.',
+        },
       ],
     },
     ctaSection: {

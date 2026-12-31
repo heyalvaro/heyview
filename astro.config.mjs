@@ -14,9 +14,6 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
-  redirects: {
-    '/work/jnj-capacity-model': '/work/capacity-planning-system',
-  },
   integrations: [
     sitemap({
       i18n: {

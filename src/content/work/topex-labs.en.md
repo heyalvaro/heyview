@@ -11,8 +11,8 @@ period: Apr-Jun 2025
 team: AI Strategy Consultant
 tools: SAP Business One, Bitrix CRM, Wolkvox
 year: 2025
-order: 3
-featured: false
+order: 1
+featured: true
 context:
   body: >
     TOPEX Labs is a Costa Rica-based optical lens laboratory manufacturing

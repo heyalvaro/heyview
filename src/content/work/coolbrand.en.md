@@ -1,9 +1,9 @@
 ---
 lang: en
 title: "CoolBrand CR: Store Redesign"
-tag: "LUXURY RETAIL   WEB DESIGN"
+tag: "LUXURY RETAIL   WEB DESIGN   BRANDING"
 summary: Brand-aligned Shopify redesign for Costa Rica's premier luxury watch and jewelry consignment boutique. Dark editorial aesthetic, WhatsApp-first conversion path, 0 to 100+ inquiries.
-cover: /work/coolbrand/coolbrand-cover.png
+cover: /work/coolbrand/coolbrand-cover.webp
 client: CoolBrand CR
 industry: Luxury Retail · Watches · Jewelry · Accessories
 services: E-commerce Design, UX Strategy, Conversion Architecture
@@ -19,23 +19,23 @@ stats:
   - value: "1 tap"
     label: From browse to WhatsApp conversation
 gallery:
-  - src: /work/coolbrand/coolbrand-collection.png
+  - src: /work/coolbrand/coolbrand-collection.webp
     caption: "New Arrivals: collection page with filter system"
-  - src: /work/coolbrand/coolbrand-product.png
+  - src: /work/coolbrand/coolbrand-product.webp
     caption: "Product detail page: WhatsApp CTA as primary action"
-  - src: /work/coolbrand/coolbrand-before.png
+  - src: /work/coolbrand/coolbrand-before.webp
     caption: "Before: generic layout, zero inquiries"
-  - src: /work/coolbrand/coolbrand-sketch-1.png
+  - src: /work/coolbrand/coolbrand-sketch-1.webp
     caption: Early UX sketch
-  - src: /work/coolbrand/coolbrand-sketch-2.png
+  - src: /work/coolbrand/coolbrand-sketch-2.webp
     caption: Layout exploration
 tools: Shopify
 testimonial:
   quote: "Honestly, I think we have the best jewelry website in Costa Rica, by far. It came out incredibly well."
   author: Sebastián Soto
   role: CoolBrand CR
-featured: true
-order: 1
+featured: false
+order: 3
 ---
 
 ## The challenge
