@@ -1,0 +1,20 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import ScorecardApp from '../../components/ScorecardApp.astro';
+---
+
+<Layout
+  title="Automation Readiness Scorecard: HeyView"
+  description="Responde 15 preguntas sobre tus procesos de finanzas y recibe un puntaje y un análisis por escrito."
+  noindex={true}
+>
+  <div class="max-w-360 mx-auto relative shadow-sm">
+    <Navbar />
+    <main id="main-content">
+      <ScorecardApp locale="es" />
+    </main>
+    <Footer />
+  </div>
+</Layout>

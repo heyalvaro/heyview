@@ -4,6 +4,8 @@
 # Default: allow everything (this is a public marketing site).
 User-agent: *
 Allow: /
+Disallow: /scorecard
+Disallow: /es/scorecard
 
 # AI / LLM crawlers — explicitly welcomed.
 # We WANT HeyView to be cited by AI assistants, so we opt in rather than block.

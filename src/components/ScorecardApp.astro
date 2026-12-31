@@ -1,0 +1,272 @@
+---
+import { QUESTIONS } from '../../shared/scorecard.mjs';
+
+interface Props {
+  locale: 'en' | 'es';
+}
+const { locale } = Astro.props;
+const copy = locale === 'es'
+  ? {
+      eyebrow: 'Scorecard',
+      title: 'Automation Readiness Scorecard',
+      intro: 'Responde 15 preguntas sobre cómo trabaja tu equipo de finanzas. Al final verás un puntaje y te enviaremos un análisis por escrito.',
+      next: 'Siguiente',
+      back: 'Atrás',
+      contactTitle: '¿A dónde enviamos el análisis?',
+      name: 'Nombre',
+      email: 'Correo de trabajo',
+      company: 'Empresa',
+      consent: 'Acepto que HeyView use estas respuestas para enviarme el análisis y contactarme sobre el Diagnóstico de procesos financieros.',
+      privacy: 'Política de privacidad',
+      submit: 'Ver mi resultado',
+      resultTitle: 'Tu resultado',
+      overall: 'Puntaje general',
+      areas: 'Puntaje por área',
+      emailed: 'También enviamos el análisis a tu correo.',
+      notEmailed: 'El análisis completo aparece abajo. El envío por correo se activa cuando el estudio configura el servicio de email.',
+      book: 'Agenda una conversación',
+      diagnostic: 'El siguiente paso recomendado es el Diagnóstico de procesos financieros.',
+      required: 'Completa esta pregunta para continuar.',
+      error: 'No pudimos guardar el resultado. Inténtalo de nuevo.',
+    }
+  : {
+      eyebrow: 'Scorecard',
+      title: 'Automation Readiness Scorecard',
+      intro: 'Answer 15 questions about how your finance team works. At the end you will see a score, and we will send a written analysis.',
+      next: 'Next',
+      back: 'Back',
+      contactTitle: 'Where should we send the analysis?',
+      name: 'Name',
+      email: 'Work email',
+      company: 'Company',
+      consent: 'I agree that HeyView may use these answers to send me the analysis and contact me about the Finance Process Diagnostic.',
+      privacy: 'Privacy Policy',
+      submit: 'See my result',
+      resultTitle: 'Your result',
+      overall: 'Overall score',
+      areas: 'Score by area',
+      emailed: 'We also sent the analysis to your email.',
+      notEmailed: 'The full analysis is below. Email delivery turns on when the studio configures the email service.',
+      book: 'Book a conversation',
+      diagnostic: 'The recommended next step is the Finance Process Diagnostic.',
+      required: 'Answer this question to continue.',
+      error: 'We could not save the result. Please try again.',
+    };
+---
+
+<section class="px-5 md:px-16 py-16 md:py-24">
+  <p class="eyebrow text-accent-green mb-4">{copy.eyebrow}</p>
+  <h1 class="font-serif text-[40px] md:text-[56px] text-navy leading-tight max-w-3xl">{copy.title}</h1>
+  <p class="font-sans text-[17px] text-muted leading-relaxed max-w-2xl mt-6">{copy.intro}</p>
+
+  <form id="scorecard-form" class="mt-12 max-w-2xl" novalidate>
+    <div id="scorecard-progress" class="font-sans text-[13px] text-muted mb-6"></div>
+    <div id="scorecard-step"></div>
+
+    <div id="scorecard-contact" hidden>
+      <h2 class="font-serif text-[28px] text-navy mb-6">{copy.contactTitle}</h2>
+      <label class="block mb-4 font-sans text-[14px] text-navy">{copy.name}
+        <input name="name" required class="mt-2 w-full bg-cream px-4 py-3 border-hairline" style="border-color:#E7E1D6;" />
+      </label>
+      <label class="block mb-4 font-sans text-[14px] text-navy">{copy.email}
+        <input name="email" type="email" required class="mt-2 w-full bg-cream px-4 py-3 border-hairline" style="border-color:#E7E1D6;" />
+      </label>
+      <label class="block mb-4 font-sans text-[14px] text-navy">{copy.company}
+        <input name="company" required class="mt-2 w-full bg-cream px-4 py-3 border-hairline" style="border-color:#E7E1D6;" />
+      </label>
+      <label class="flex gap-3 items-start font-sans text-[14px] text-muted mb-4">
+        <input name="consent" type="checkbox" class="mt-1" />
+        <span>{copy.consent} <a class="underline" href="/privacy-policy">{copy.privacy}</a></span>
+      </label>
+      <div class="hidden" aria-hidden="true">
+        <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <div id="turnstile-slot" class="mb-4"></div>
+    </div>
+
+    <p id="scorecard-error" class="font-sans text-[14px] text-navy mt-4" hidden></p>
+
+    <div class="flex gap-3 mt-8">
+      <button type="button" id="scorecard-back" class="px-6 py-3 font-sans text-[13px] text-navy" style="border:0.5px solid #1E2A38;">{copy.back}</button>
+      <button type="button" id="scorecard-next" class="px-6 py-3 font-sans text-[13px] bg-navy text-cream">{copy.next}</button>
+      <button type="submit" id="scorecard-submit" hidden class="px-6 py-3 font-sans text-[13px] bg-navy text-cream">{copy.submit}</button>
+    </div>
+  </form>
+
+  <div id="scorecard-result" hidden class="mt-12 max-w-2xl">
+    <h2 class="font-serif text-[32px] text-navy">{copy.resultTitle}</h2>
+    <p id="scorecard-band" class="font-sans text-[15px] text-muted mt-4"></p>
+    <p class="font-serif text-[56px] text-navy mt-4"><span id="scorecard-overall"></span><span class="text-[22px] text-muted"> / 100</span></p>
+    <p class="eyebrow text-accent mt-8 mb-4">{copy.areas}</p>
+    <ul id="scorecard-areas" class="space-y-3"></ul>
+    <p id="scorecard-mail-note" class="font-sans text-[15px] text-muted mt-8"></p>
+    <pre id="scorecard-report" class="whitespace-pre-wrap font-sans text-[15px] text-muted leading-relaxed mt-6"></pre>
+    <p class="font-sans text-[15px] text-navy mt-8">{copy.diagnostic}</p>
+    <button type="button" id="scorecard-book" class="mt-6 bg-navy text-cream px-8 py-4 font-sans text-[13px]">{copy.book}</button>
+  </div>
+</section>
+
+<script define:vars={{ questions: QUESTIONS, locale, copy }}>
+  const form = document.getElementById('scorecard-form');
+  const stepEl = document.getElementById('scorecard-step');
+  const contactEl = document.getElementById('scorecard-contact');
+  const progressEl = document.getElementById('scorecard-progress');
+  const errorEl = document.getElementById('scorecard-error');
+  const backBtn = document.getElementById('scorecard-back');
+  const nextBtn = document.getElementById('scorecard-next');
+  const submitBtn = document.getElementById('scorecard-submit');
+  const answers = {};
+  let index = 0;
+  let turnstileToken = '';
+
+  function showError(message) {
+    errorEl.hidden = !message;
+    errorEl.textContent = message || '';
+  }
+
+  function renderQuestion() {
+    const question = questions[index];
+    const current = answers[question.id];
+    progressEl.textContent = `${index + 1} / ${questions.length}`;
+    const options = question.options.map((option) => {
+      const checked = question.type === 'multi'
+        ? Array.isArray(current) && current.includes(option.id)
+        : current === option.id;
+      const inputType = question.type === 'multi' ? 'checkbox' : 'radio';
+      return `<label class="flex gap-3 items-start p-4 mb-3 cursor-pointer" style="border:0.5px solid #E7E1D6;">
+        <input type="${inputType}" name="q" value="${option.id}" ${checked ? 'checked' : ''} />
+        <span class="font-sans text-[15px] text-navy">${option[locale]}</span>
+      </label>`;
+    }).join('');
+    stepEl.innerHTML = `<h2 class="font-serif text-[28px] text-navy mb-6">${question[locale]}</h2>${options}`;
+    contactEl.hidden = true;
+    stepEl.hidden = false;
+    nextBtn.hidden = false;
+    submitBtn.hidden = true;
+    backBtn.hidden = index === 0;
+  }
+
+  function readQuestion() {
+    const question = questions[index];
+    const selected = [...stepEl.querySelectorAll('input:checked')].map((input) => input.value);
+    if (question.type === 'multi') {
+      if (!selected.length) return false;
+      answers[question.id] = selected;
+      return true;
+    }
+    if (!selected[0]) return false;
+    answers[question.id] = selected[0];
+    return true;
+  }
+
+  function showContact() {
+    stepEl.hidden = true;
+    contactEl.hidden = false;
+    nextBtn.hidden = true;
+    submitBtn.hidden = false;
+    backBtn.hidden = false;
+    progressEl.textContent = locale === 'es' ? 'Datos de contacto' : 'Contact details';
+  }
+
+  backBtn.addEventListener('click', () => {
+    showError('');
+    if (!contactEl.hidden) {
+      index = questions.length - 1;
+      renderQuestion();
+      return;
+    }
+    if (index > 0) {
+      index -= 1;
+      renderQuestion();
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (!readQuestion()) {
+      showError(copy.required);
+      return;
+    }
+    showError('');
+    if (index < questions.length - 1) {
+      index += 1;
+      renderQuestion();
+    } else {
+      showContact();
+    }
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    if (!data.get('consent')) {
+      showError(copy.required);
+      return;
+    }
+    showError('');
+    submitBtn.disabled = true;
+    try {
+      const response = await fetch('/api/scorecard', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          locale,
+          name: data.get('name'),
+          email: data.get('email'),
+          company: data.get('company'),
+          consent: true,
+          website: data.get('website'),
+          turnstileToken,
+          answers,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || 'failed');
+      form.hidden = true;
+      const resultEl = document.getElementById('scorecard-result');
+      resultEl.hidden = false;
+      document.getElementById('scorecard-overall').textContent = result.scores.overall;
+      document.getElementById('scorecard-band').textContent = `${result.band.name}. ${result.band.summary}`;
+      const areaLabels = {
+        rekeying: locale === 'es' ? 'Digitar datos entre sistemas' : 'Re-keying between systems',
+        reconciliation: locale === 'es' ? 'Conciliaciones en hojas de cálculo' : 'Spreadsheet reconciliations',
+        approvals: locale === 'es' ? 'Aprobaciones en el correo' : 'Approvals in email',
+        close: locale === 'es' ? 'Cierre de mes' : 'Month-end close',
+        reporting: locale === 'es' ? 'Reportes rehechos a mano' : 'Reports rebuilt by hand',
+        knowledge: locale === 'es' ? 'Conocimiento en una sola persona' : 'Knowledge held by one person',
+      };
+      document.getElementById('scorecard-areas').innerHTML = Object.entries(result.scores.areaScores)
+        .map(([area, score]) => `<li class="flex justify-between font-sans text-[15px] text-navy" style="border-bottom:0.5px solid #E7E1D6; padding-bottom:8px;"><span>${areaLabels[area]}</span><span>${score}</span></li>`)
+        .join('');
+      document.getElementById('scorecard-mail-note').textContent = result.emailed ? copy.emailed : copy.notEmailed;
+      document.getElementById('scorecard-report').textContent = result.onScreenReport || '';
+    } catch (error) {
+      showError(copy.error);
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  document.getElementById('scorecard-book').addEventListener('click', () => {
+    if (window.Cal?.ns?.discovery) {
+      window.Cal.ns.discovery('modal', { calLink: 'heyview/discovery' });
+    } else {
+      window.open('https://cal.com/heyview/discovery', '_blank', 'noopener');
+    }
+  });
+
+  fetch('/api/scorecard').then((response) => response.json()).then((config) => {
+    if (!config.turnstileSiteKey) return;
+    const slot = document.getElementById('turnstile-slot');
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.onload = () => {
+      window.turnstile.render(slot, {
+        sitekey: config.turnstileSiteKey,
+        callback: (token) => { turnstileToken = token; },
+      });
+    };
+    document.head.appendChild(script);
+  }).catch(() => {});
+
+  renderQuestion();
+</script>
