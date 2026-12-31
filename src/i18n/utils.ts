@@ -27,6 +27,7 @@ const translatedPrefixes = ['/work/'];
  *  send the language switcher to a 404. */
 const bilingualBlogSlugs = new Set([
   'do-you-have-to-replace-your-software-to-automate',
+  'what-a-finance-process-diagnostic-finds',
 ]);
 
 function isTranslatedPath(bare: string): boolean {

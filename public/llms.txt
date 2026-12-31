@@ -71,6 +71,10 @@ Spanish equivalents live at the same paths under `/es/` (e.g.
   week to track ~1,800 components against a 52-week demand horizon. An Office
   Scripts automation now explodes BOM demand and refreshes the full
   supply/demand picture in about 25 seconds.
+- [Two-way SAP Business One service integration](https://heyview.studio/work/sap-business-one-service-integration):
+  A Colombian IT equipment rental company needed one service desk for every
+  support request while technicians kept working in SAP Business One. A two-way
+  n8n integration keeps cases, tasks, and equipment data in sync.
 
 ## Blog
 
@@ -87,6 +91,10 @@ operations-heavy businesses. Index at
   between an optical lab system and SAP Business One, built with zero changes to
   either platform, shows what "layer on top" actually means. (Spanish:
   `/es/blog/do-you-have-to-replace-your-software-to-automate`)
+- [What a finance process diagnostic finds](https://heyview.studio/blog/what-a-finance-process-diagnostic-finds):
+  A finance process diagnostic follows the actual work of a finance team, the
+  patterns worth looking for, and how to decide what to automate first. (Spanish:
+  `/es/blog/what-a-finance-process-diagnostic-finds`)
 
 ## Contact
 

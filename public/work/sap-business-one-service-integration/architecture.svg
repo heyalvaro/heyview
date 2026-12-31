@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 880" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">Service desk, n8n, and SAP Business One architecture</title>
+  <desc id="archDesc">Two-way flow between the service desk and SAP Business One through n8n, with Supabase storing the sync log and monitoring.</desc>
+  <rect width="1280" height="880" fill="#F5F0E8"/>
+  <text x="640" y="64" text-anchor="middle" fill="#1E2A38" font-family="Georgia, serif" font-size="32">Two-way service integration</text>
+  <text x="640" y="100" text-anchor="middle" fill="#3A4350" font-family="Inter, sans-serif" font-size="16">Service desk and SAP Business One stay aligned without manual copying</text>
+
+  <rect x="70" y="180" width="300" height="280" fill="#FFFFFF" stroke="#E7E1D6" stroke-width="1.5"/>
+  <rect x="70" y="180" width="300" height="8" fill="#1E2A38"/>
+  <text x="220" y="236" text-anchor="middle" fill="#526251" font-family="Inter, sans-serif" font-size="13" font-weight="600" letter-spacing="2">SERVICE DESK</text>
+  <text x="220" y="286" text-anchor="middle" fill="#1E2A38" font-family="Georgia, serif" font-size="26">Cases and tasks</text>
+  <text x="220" y="330" text-anchor="middle" fill="#3A4350" font-family="Inter, sans-serif" font-size="15">Portal, email, phone,</text>
+  <text x="220" y="354" text-anchor="middle" fill="#3A4350" font-family="Inter, sans-serif" font-size="15">WhatsApp, Teams</text>
+  <text x="220" y="400" text-anchor="middle" fill="#3A4350" font-family="Inter, sans-serif" font-size="15">Single entry point</text>
+
+  <rect x="490" y="180" width="300" height="280" fill="#1E2A38"/>
+  <text x="640" y="236" text-anchor="middle" fill="#A67C52" font-family="Inter, sans-serif" font-size="13" font-weight="600" letter-spacing="2">INTEGRATION</text>
+  <text x="640" y="286" text-anchor="middle" fill="#F5F0E8" font-family="Georgia, serif" font-size="26">n8n</text>
+  <text x="640" y="330" text-anchor="middle" fill="#E7E1D6" font-family="Inter, sans-serif" font-size="15">Creates and updates</text>
+  <text x="640" y="354" text-anchor="middle" fill="#E7E1D6" font-family="Inter, sans-serif" font-size="15">service calls and tasks</text>
+  <text x="640" y="400" text-anchor="middle" fill="#E7E1D6" font-family="Inter, sans-serif" font-size="15">Sends only what changed</text>
+
+  <rect x="910" y="180" width="300" height="280" fill="#FFFFFF" stroke="#E7E1D6" stroke-width="1.5"/>
+  <rect x="910" y="180" width="300" height="8" fill="#1E2A38"/>
+  <text x="1060" y="236" text-anchor="middle" fill="#526251" font-family="Inter, sans-serif" font-size="13" font-weight="600" letter-spacing="2">OPERATIONS</text>
+  <text x="1060" y="286" text-anchor="middle" fill="#1E2A38" font-family="Georgia, serif" font-size="26">SAP Business One</text>
+  <text x="1060" y="330" text-anchor="middle" fill="#3A4350" font-family="Inter, sans-serif" font-size="15">Service calls, technicians,</text>
+  <text x="1060" y="354" text-anchor="middle" fill="#3A4350" font-family="Inter, sans-serif" font-size="15">equipment and warranty</text>
+  <text x="1060" y="400" text-anchor="middle" fill="#3A4350" font-family="Inter, sans-serif" font-size="15">Work stays in SAP</text>
+
+  <line x1="370" y1="290" x2="490" y2="290" stroke="#1E2A38" stroke-width="2"/>
+  <polygon points="482,282 498,290 482,298" fill="#1E2A38"/>
+  <text x="430" y="276" text-anchor="middle" fill="#1E2A38" font-family="Inter, sans-serif" font-size="13">New cases</text>
+
+  <line x1="490" y1="350" x2="370" y2="350" stroke="#A67C52" stroke-width="2"/>
+  <polygon points="378,342 362,350 378,358" fill="#A67C52"/>
+  <text x="430" y="376" text-anchor="middle" fill="#A67C52" font-family="Inter, sans-serif" font-size="13">Updates</text>
+
+  <line x1="790" y1="290" x2="910" y2="290" stroke="#1E2A38" stroke-width="2"/>
+  <polygon points="902,282 918,290 902,298" fill="#1E2A38"/>
+  <text x="850" y="276" text-anchor="middle" fill="#1E2A38" font-family="Inter, sans-serif" font-size="13">Service calls</text>
+
+  <line x1="910" y1="350" x2="790" y2="350" stroke="#A67C52" stroke-width="2"/>
+  <polygon points="798,342 782,350 798,358" fill="#A67C52"/>
+  <text x="850" y="376" text-anchor="middle" fill="#A67C52" font-family="Inter, sans-serif" font-size="13">SAP changes</text>
+
+  <rect x="340" y="560" width="600" height="200" fill="#FFFFFF" stroke="#E7E1D6" stroke-width="1.5"/>
+  <rect x="340" y="560" width="8" height="200" fill="#526251"/>
+  <text x="640" y="616" text-anchor="middle" fill="#526251" font-family="Inter, sans-serif" font-size="13" font-weight="600" letter-spacing="2">SUPABASE</text>
+  <text x="640" y="662" text-anchor="middle" fill="#1E2A38" font-family="Georgia, serif" font-size="26">Log and monitoring</text>
+  <text x="640" y="704" text-anchor="middle" fill="#3A4350" font-family="Inter, sans-serif" font-size="16">Record links, last synced state, retries, and alerts</text>
+  <text x="640" y="732" text-anchor="middle" fill="#3A4350" font-family="Inter, sans-serif" font-size="16">IT can search the log by case</text>
+  <line x1="640" y1="460" x2="640" y2="560" stroke="#526251" stroke-width="2"/>
+</svg>
